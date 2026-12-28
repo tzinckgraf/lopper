@@ -1,0 +1,178 @@
+[
+  {
+    "app": "withastro/starlight",
+    "framework": "Astro + Starlight",
+    "baselineColdTsgo": {
+      "ok": true,
+      "ms": 1235.8,
+      "peakRssMiB": 681,
+      "errorCount": 0,
+      "sampleErrors": []
+    },
+    "officialTsgoIncremental": {
+      "populateMs": 1535.2,
+      "populatePeakRssMiB": 714.5,
+      "warmNoOpMs": 602.2,
+      "warmNoOpPeakRssMiB": 317.4,
+      "warm1FileEditMs": 952.9,
+      "warm1FileEditPeakRssMiB": 407.6,
+      "tsbuildInfoDiskMiB": 0.9
+    },
+    "merklePreMigrate": {
+      "totalFiles": 132,
+      "fallbackFiles": 80,
+      "isolatedDeclCleanPct": 39.4,
+      "shardedCold": {
+        "mode": "vfs-sharded(3x50)",
+        "totalMs": 4098.2,
+        "peakBatchRssMiB": 371.5
+      },
+      "warm100PctCasHitMs": 41.4,
+      "warm1FileEdit": {
+        "totalMs": 757.9,
+        "oxcMs": 9.9,
+        "tsgoMs": 723.4,
+        "dirtyFilesCount": 1,
+        "slicedStubsCount": 16,
+        "prunedFilesCount": 82,
+        "prunedPct": 62.1,
+        "peakRssMiB": 213.2
+      },
+      "branchRevertCasHitMs": 41.3,
+      "casDiskSizeMiB": 0.14,
+      "soundness": {
+        "localFaultCaught": true,
+        "crossFileFaultCaught": true
+      }
+    },
+    "migrationSummary": {
+      "totalSourceFiles": 126,
+      "alreadyCleanBefore": 46,
+      "candidatesTriaged": 80,
+      "filesFullyMigrated": 37,
+      "filesRevertedBySelfHeal": 12,
+      "editsApplied": 121,
+      "monsterEditsSkipped": 128,
+      "cleanAfter": 83,
+      "cleanPctBefore": 36.5,
+      "cleanPctAfter": 65.9,
+      "triageMs": 15.9,
+      "totalMs": 18705.1
+    },
+    "merklePostMigrate": {
+      "totalFiles": 132,
+      "fallbackFiles": 43,
+      "isolatedDeclCleanPct": 67.4,
+      "shardedCold": {
+        "mode": "vfs-sharded(3x50)",
+        "totalMs": 3918.8,
+        "peakBatchRssMiB": 350
+      },
+      "warm100PctCasHitMs": 42.3,
+      "warm1FileEdit": {
+        "totalMs": 818.6,
+        "oxcMs": 9.4,
+        "tsgoMs": 776.7,
+        "dirtyFilesCount": 1,
+        "slicedStubsCount": 29,
+        "prunedFilesCount": 85,
+        "prunedPct": 64.4,
+        "peakRssMiB": 209.4
+      },
+      "branchRevertCasHitMs": 11.9,
+      "casDiskSizeMiB": 0.11,
+      "soundness": {
+        "localFaultCaught": true,
+        "crossFileFaultCaught": true
+      }
+    }
+  },
+  {
+    "app": "formbricks/formbricks (apps/web — Official tsrs Benchmark Target)",
+    "framework": "Next.js 16 App Router + Prisma + Zod + React",
+    "baselineColdTsgo": {
+      "ok": true,
+      "ms": 3424.5,
+      "peakRssMiB": 2881.3,
+      "errorCount": 0,
+      "sampleErrors": []
+    },
+    "officialTsgoIncremental": {
+      "populateMs": 10270.3,
+      "populatePeakRssMiB": 6281.7,
+      "warmNoOpMs": 3279.4,
+      "warmNoOpPeakRssMiB": 2918.5,
+      "warm1FileEditMs": 4772.5,
+      "warm1FileEditPeakRssMiB": 3296.3,
+      "tsbuildInfoDiskMiB": 13.45
+    },
+    "merklePreMigrate": {
+      "totalFiles": 3383,
+      "fallbackFiles": 1432,
+      "isolatedDeclCleanPct": 57.7,
+      "shardedCold": {
+        "mode": "vfs-sharded(12x300)",
+        "totalMs": 75354.8,
+        "peakBatchRssMiB": 2479.9
+      },
+      "warm100PctCasHitMs": 461.3,
+      "warm1FileEdit": {
+        "totalMs": 2438.6,
+        "oxcMs": 165.1,
+        "tsgoMs": 2052.8,
+        "dirtyFilesCount": 1,
+        "slicedStubsCount": 82,
+        "prunedFilesCount": 3215,
+        "prunedPct": 95,
+        "peakRssMiB": 585.9
+      },
+      "branchRevertCasHitMs": 355.1,
+      "casDiskSizeMiB": 3.06,
+      "soundness": {
+        "localFaultCaught": true,
+        "crossFileFaultCaught": true
+      }
+    },
+    "migrationSummary": {
+      "totalSourceFiles": 3378,
+      "alreadyCleanBefore": 1946,
+      "candidatesTriaged": 1432,
+      "filesFullyMigrated": 207,
+      "filesRevertedBySelfHeal": 912,
+      "editsApplied": 2739,
+      "monsterEditsSkipped": 1741,
+      "cleanAfter": 2153,
+      "cleanPctBefore": 57.6,
+      "cleanPctAfter": 63.7,
+      "triageMs": 146.1,
+      "totalMs": 641683.7
+    },
+    "merklePostMigrate": {
+      "totalFiles": 3383,
+      "fallbackFiles": 1225,
+      "isolatedDeclCleanPct": 63.8,
+      "shardedCold": {
+        "mode": "vfs-sharded(12x300)",
+        "totalMs": 74118.7,
+        "peakBatchRssMiB": 2197.1
+      },
+      "warm100PctCasHitMs": 388.9,
+      "warm1FileEdit": {
+        "totalMs": 2066.1,
+        "oxcMs": 169,
+        "tsgoMs": 1713,
+        "dirtyFilesCount": 1,
+        "slicedStubsCount": 99,
+        "prunedFilesCount": 3230,
+        "prunedPct": 95.5,
+        "peakRssMiB": 505
+      },
+      "branchRevertCasHitMs": 234.1,
+      "casDiskSizeMiB": 2.87,
+      "soundness": {
+        "localFaultCaught": true,
+        "crossFileFaultCaught": true
+      }
+    }
+  }
+]

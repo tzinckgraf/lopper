@@ -1,0 +1,113 @@
+[
+  {
+    "repo": "rolldown/tsdown",
+    "commitsReplayed": 30,
+    "soundness": {
+      "commitOracleAgreement": "30/30",
+      "mismatches": 0,
+      "faultsInjectedConfirmed": 3,
+      "faultsCaughtByMerkle": 3,
+      "faultsLocalCaught": 2,
+      "faultsCrossFileCaught": 1,
+      "postFaultRecoveriesOk": "4/4"
+    },
+    "latencyMs": {
+      "coldTotalMs": 8675.4,
+      "incrTotalMs": 8965.6,
+      "merkleTotalMs": 11956.6,
+      "coldP50Ms": 299.9,
+      "incrWarmP50Ms": 292.1,
+      "merkleWarmP50Ms": 378.4,
+      "merkleWarmP90Ms": 778.2,
+      "speedupTotalVsCold": 0.73,
+      "speedupTotalVsIncr": 0.75,
+      "speedupP50VsCold": 0.79,
+      "speedupP50VsIncr": 0.77
+    },
+    "memoryAndGraph": {
+      "coldPeakRssMedianMiB": 242.1,
+      "merkleDaemonRssMedianMiB": 230.4,
+      "modifiedTsFilesTotal": 58,
+      "modifiedTsFilesWithUnchangedAbi": 32,
+      "abiEarlyCutoffFilePct": 55.2,
+      "commitsWithTsEdits": 16,
+      "commitsWithZeroAbiChange": 9,
+      "avgFilesPrunedPct": 39.2,
+      "casDiskSizeKiB": 124.1
+    }
+  },
+  {
+    "repo": "unjs/h3",
+    "commitsReplayed": 30,
+    "soundness": {
+      "commitOracleAgreement": "30/30",
+      "mismatches": 0,
+      "faultsInjectedConfirmed": 10,
+      "faultsCaughtByMerkle": 10,
+      "faultsLocalCaught": 5,
+      "faultsCrossFileCaught": 5,
+      "postFaultRecoveriesOk": "10/10"
+    },
+    "latencyMs": {
+      "coldTotalMs": 17588,
+      "incrTotalMs": 18273.9,
+      "merkleTotalMs": 16229.7,
+      "coldP50Ms": 676.2,
+      "incrWarmP50Ms": 715,
+      "merkleWarmP50Ms": 239.5,
+      "merkleWarmP90Ms": 1201.5,
+      "speedupTotalVsCold": 1.08,
+      "speedupTotalVsIncr": 1.13,
+      "speedupP50VsCold": 2.82,
+      "speedupP50VsIncr": 2.99
+    },
+    "memoryAndGraph": {
+      "coldPeakRssMedianMiB": 373.5,
+      "merkleDaemonRssMedianMiB": 369.9,
+      "modifiedTsFilesTotal": 114,
+      "modifiedTsFilesWithUnchangedAbi": 71,
+      "abiEarlyCutoffFilePct": 62.3,
+      "commitsWithTsEdits": 22,
+      "commitsWithZeroAbiChange": 13,
+      "avgFilesPrunedPct": 48.1,
+      "casDiskSizeKiB": 276
+    }
+  },
+  {
+    "repo": "fabian-hiller/valibot",
+    "commitsReplayed": 30,
+    "soundness": {
+      "commitOracleAgreement": "30/30",
+      "mismatches": 0,
+      "faultsInjectedConfirmed": 10,
+      "faultsCaughtByMerkle": 10,
+      "faultsLocalCaught": 5,
+      "faultsCrossFileCaught": 5,
+      "postFaultRecoveriesOk": "10/10"
+    },
+    "latencyMs": {
+      "coldTotalMs": 17900.1,
+      "incrTotalMs": 11689.4,
+      "merkleTotalMs": 7827,
+      "coldP50Ms": 597.6,
+      "incrWarmP50Ms": 209.7,
+      "merkleWarmP50Ms": 73.6,
+      "merkleWarmP90Ms": 986,
+      "speedupTotalVsCold": 2.29,
+      "speedupTotalVsIncr": 1.49,
+      "speedupP50VsCold": 8.12,
+      "speedupP50VsIncr": 2.85
+    },
+    "memoryAndGraph": {
+      "coldPeakRssMedianMiB": 269.3,
+      "merkleDaemonRssMedianMiB": 275.3,
+      "modifiedTsFilesTotal": 17,
+      "modifiedTsFilesWithUnchangedAbi": 12,
+      "abiEarlyCutoffFilePct": 70.6,
+      "commitsWithTsEdits": 14,
+      "commitsWithZeroAbiChange": 12,
+      "avgFilesPrunedPct": 49.2,
+      "casDiskSizeKiB": 297.7
+    }
+  }
+]

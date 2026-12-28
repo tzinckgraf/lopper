@@ -1,0 +1,19 @@
+[package]
+name = "merkle-tsgo"
+version = "0.1.0"
+edition = "2021"
+description = "Standalone native Rust port of the Semantic Merkle + isolatedDeclarations tsgo wrapper"
+
+[dependencies]
+blake3 = "1.5"
+oxc_allocator = "0.61"
+oxc_ast = "0.61"
+oxc_codegen = "0.61"
+oxc_isolated_declarations = "0.61"
+oxc_parser = "0.61"
+oxc_span = "0.61"
+rayon = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+walkdir = "2.5"
+zstd = "0.13"

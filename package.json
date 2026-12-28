@@ -1,0 +1,55 @@
+{
+  "name": "lopper",
+  "version": "0.1.0",
+  "description": "Lop off 95% of your TypeScript graph before tsgo sees it — Semantic Merkle caching, ABI early cutoff, and .d.ts memory slicing",
+  "author": "Tom Zinckgraf <tzinckgraf@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/tzinckgraf/lopper#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tzinckgraf/lopper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tzinckgraf/lopper/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "bin": {
+    "lopper": "./bin/cli.mjs"
+  },
+  "files": [
+    "assets",
+    "bin",
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "typescript",
+    "tsgo",
+    "typecheck",
+    "merkle-tree",
+    "isolatedDeclarations",
+    "oxc",
+    "monorepo",
+    "incremental",
+    "cache",
+    "lopper"
+  ],
+  "scripts": {
+    "check": "node bin/cli.mjs check demo-project",
+    "migrate": "node bin/cli.mjs migrate",
+    "demo": "node src/demo.mjs",
+    "bench:repos": "node src/bench-repos.mjs",
+    "bench:fullstack": "node src/bench-fullstack.mjs"
+  },
+  "dependencies": {
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "oxc-parser": "^0.163.0",
+    "oxc-resolver": "^11.25.0",
+    "oxc-transform": "^0.163.0"
+  }
+}
