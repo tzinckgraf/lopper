@@ -17,8 +17,10 @@ Options:
   --cache-dir <dir>             Custom cache directory (default: <project>/.merkle-cache)
   --max-batch-size <N>          Cap cold-build peak memory by checking in batches of N files
   --cli-slice                   Use stateless disk-slice CLI mode instead of in-memory VFS
+  --tsgo-discover               Discover project files via tsgo --listFilesOnly instead of oxc-resolver
   --clear-cache                 Clear existing cache before checking
   --list-files                  List exact project files loaded into tsgo
+  --include-workspace           In migrate, also annotate imported monorepo workspace packages (packages/*)
   --dry-run                     Preview migration statistics without modifying source files
   --max-annotation-len <chars>  Skip auto-inlining types longer than N chars (default: 320)
   -h, --help                    Show this help message
@@ -79,11 +81,13 @@ if (cmd === "clean") {
 
 if (cmd === "migrate") {
   const dryRun = rest.includes("--dry-run");
+  const includeWorkspace = rest.includes("--include-workspace");
   const maxLenRaw = parseFlagValue(rest, "--max-annotation-len");
   const maxAnnotationLength = maxLenRaw ? Number(maxLenRaw) : 320;
   const summary = await migrateProjectToIsolatedDeclarations(projectDir, {
     tsconfigPath,
     dryRun,
+    includeWorkspace,
     maxAnnotationLength,
   });
   console.log(`\n[lopper migrate] Complete in ${(summary.totalMs / 1000).toFixed(1)}s:`);
@@ -100,6 +104,7 @@ if (cmd === "migrate") {
 const clearCache = rest.includes("--clear-cache");
 const listFiles = rest.includes("--list-files");
 const useCliSlice = rest.includes("--cli-slice");
+const tsgoDiscover = rest.includes("--tsgo-discover");
 const maxBatchRaw = parseFlagValue(rest, "--max-batch-size");
 const maxBatchSize = maxBatchRaw ? Number(maxBatchRaw) : undefined;
 
@@ -111,6 +116,7 @@ if (useCliSlice) {
     cacheDir,
     clearCache,
     listFiles,
+    tsgoDiscover,
   });
 } else {
   const daemon = new TsgoVfsDaemon(projectDir, tsconfigPath);
@@ -120,6 +126,7 @@ if (useCliSlice) {
       cacheDir,
       clearCache,
       listFiles,
+      tsgoDiscover,
       daemon,
       maxBatchSize,
       recycleDaemonPerBatch: Boolean(maxBatchSize),
@@ -136,7 +143,7 @@ console.log(
   `[lopper] ${result.ok ? "PASS" : "FAIL"} in ${s.totalMs.toFixed(1)}ms (oxc+merkle=${s.oxcMs.toFixed(1)}ms, tsgo=${s.tsgoMs.toFixed(1)}ms${peakMiB ? `, peak_rss=${peakMiB.toFixed(0)}MiB` : ""})`
 );
 console.log(
-  `  files=${s.totalFiles} | dirty(.ts)=${s.dirtyTsFiles.length} | stubs(.d.ts)=${s.slicedDtsStubs.length} | pruned=${s.prunedFiles.length} | fallbacks=${s.fallbackFiles}`
+  `  files=${s.totalFiles}${s.workspaceFiles ? ` (workspace=${s.workspaceFiles})` : ""} | dirty(.ts)=${s.dirtyTsFiles.length} | stubs(.d.ts)=${s.slicedDtsStubs.length} | pruned=${s.prunedFiles.length} | fallbacks=${s.fallbackFiles}`
 );
 
 if (listFiles && s.tsgoLoadedProjectFiles.length > 0) {

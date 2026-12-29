@@ -57,8 +57,9 @@ To raise `.d.ts` stub coverage from ~55% to ~85%–95%+ automatically:
 # 1. Create a clean git branch first:
 git checkout -b chore/isolated-declarations
 
-# 2. Preview or run the automated tsgo --lsp migrator:
-npx lopper migrate apps/web -p tsconfig.typecheck.json
+# 2. Preview or run the automated tsgo --lsp migrator
+#    (add --include-workspace in Turborepo/pnpm monorepos to also annotate imported packages/*):
+npx lopper migrate apps/web -p tsconfig.typecheck.json --include-workspace
 
 # 3. Review git diff (bloated >320-char types are automatically skipped,
 #    and any file causing a compiler error is automatically self-healed/reverted):

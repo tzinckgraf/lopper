@@ -26,8 +26,10 @@ flowchart TD
     H --> I["Store per-file zstd receipts in .merkle-cache/cas/"]
 ```
 
-### Stage 1: Exact `tsconfig.json` & Ambient Discovery
-Rather than guessing `tsconfig.json` `include`, `exclude`, or `extends` chains by hand, `lopper` asks `tsgo` itself (`api.parseConfigFile()` or `tsgo --showConfig`) for the exact project file list and merged `CompilerOptions`.
+### Stage 1: Exact `tsconfig.json`, Monorepo Workspace, & Ambient Discovery
+Rather than only checking files matched by `tsconfig.json` `include` globs (which misses `packages/*` in Turborepo/pnpm/npm/yarn monorepos!), `lopper` combines `tsgo`'s config parser (`api.parseConfigFile()` or `tsgo --showConfig`) with a **CAS-accelerated `oxc-resolver` workspace graph walk** (matching `tsgo --listFilesOnly` 100% file-for-file—or you can pass `--tsgo-discover` to query `tsgo --listFilesOnly` directly):
+* Follows workspace symlinks (`node_modules/@repo/* -> ../../packages/*`), `tsconfig` `paths`, TypeScript project `references`, `<reference path/types="..." />`, `compilerOptions.types`/`typeRoots`, and `.json`/`.mjs` assets across the entire monorepo.
+* Distinguishes root ambient `.d.ts` files (`next-env.d.ts`) from prunable workspace module `.d.ts` files (`packages/database/dist/*.d.ts`) so unused workspace packages are pruned completely out of `tsgo`'s memory.
 
 Simultaneously, `lopper` scans for three sources of global/ambient type mutations so sliced checks match whole-program `tsgo` 100% bug-for-bug:
 * Project `.d.ts` files and `.ts`/`.tsx` files containing `declare global`, `declare module`, or `/// <reference ... />`.

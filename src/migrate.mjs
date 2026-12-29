@@ -8,7 +8,7 @@ import {
   StreamMessageReader,
   StreamMessageWriter,
 } from "../node_modules/@typescript/native-preview/vendor/vscode-jsonrpc/lib/node/main.js";
-import { TSGO_BIN } from "./merkle-tsgo.mjs";
+import { TSGO_BIN, discoverFilesSync, computeCommonRoot } from "./merkle-tsgo.mjs";
 
 function isIsolatedDeclCode(code) {
   return typeof code === "number" && code >= 9007 && code <= 9039;
@@ -113,30 +113,47 @@ export async function migrateProjectToIsolatedDeclarations(projectDir, options =
   // `tsgo --lsp --stdio` processes document opens/diagnostics sequentially; keep concurrency=1 to avoid LSP queue contention!
   const concurrency = options.concurrency ?? 1;
   const dryRun = Boolean(options.dryRun);
+  const includeWorkspace = Boolean(options.includeWorkspace);
   const logProgress = options.logProgress !== false;
 
-  const cfgProc = spawnSync(TSGO_BIN, ["--showConfig", "-p", absTsconfigPath], {
-    cwd: absProjectDir,
-    encoding: "utf8",
+  const discovered = discoverFilesSync(absProjectDir, absTsconfigPath, {
+    expandWorkspace: true,
   });
-  if (cfgProc.status !== 0) {
-    throw new Error(`Failed to read tsconfig ${absTsconfigPath}: ${cfgProc.stderr || cfgProc.stdout}`);
-  }
-  const parsedCfg = JSON.parse(cfgProc.stdout);
+  const parsedCfg = { compilerOptions: discovered.compilerOptions };
   const configDir = path.dirname(absTsconfigPath);
   const hasReactTypes = detectReactProject(absProjectDir, parsedCfg);
 
-  const allAbsFiles = (parsedCfg.files || [])
-    .map((f) => path.resolve(configDir, f))
-    .filter(
-      (f) =>
-        fs.existsSync(f) &&
-        !f.includes(`${path.sep}node_modules${path.sep}`) &&
-        !f.includes(`${path.sep}.next${path.sep}`) &&
-        !f.includes(`${path.sep}.astro${path.sep}`) &&
-        !f.endsWith(".d.ts") &&
-        (f.endsWith(".ts") || f.endsWith(".tsx"))
+  const filterMigratable = (f) =>
+    fs.existsSync(f) &&
+    !f.includes(`${path.sep}node_modules${path.sep}`) &&
+    !f.includes(`${path.sep}.next${path.sep}`) &&
+    !f.includes(`${path.sep}.astro${path.sep}`) &&
+    !f.includes(`${path.sep}dist${path.sep}`) &&
+    !f.endsWith(".d.ts") &&
+    (f.endsWith(".ts") || f.endsWith(".tsx"));
+
+  const allWorkspaceSourceFiles = (discovered.fileNames || []).filter(filterMigratable);
+  const isInsideProjectDir = (abs) => {
+    const rel = path.relative(absProjectDir, abs);
+    return !rel.startsWith("..") && !path.isAbsolute(rel);
+  };
+
+  const allAbsFiles = includeWorkspace
+    ? allWorkspaceSourceFiles
+    : allWorkspaceSourceFiles.filter(isInsideProjectDir);
+
+  const skippedExternalWorkspaceFiles = includeWorkspace
+    ? 0
+    : allWorkspaceSourceFiles.filter((abs) => {
+        if (isInsideProjectDir(abs)) return false;
+        const src = fs.readFileSync(abs, "utf8");
+        return isolatedDeclarationSync(abs, src, { stripInternal: false }).errors.length > 0;
+      }).length;
+  if (logProgress && skippedExternalWorkspaceFiles > 0) {
+    console.log(
+      `[lopper migrate] Note: ${skippedExternalWorkspaceFiles} unannotated workspace files outside ${path.basename(absProjectDir)} (e.g. packages/*) are imported; pass --include-workspace to migrate them too.`
     );
+  }
 
   // Step 1: Fast Rust Oxc Triage
   const tTriage0 = performance.now();
@@ -231,11 +248,12 @@ export async function migrateProjectToIsolatedDeclarations(projectDir, options =
       });
       conn.listen();
 
-      const rootUri = pathToFileURL(configDir).href;
+      const lspRootDir = computeCommonRoot([configDir, ...allAbsFiles]);
+      const rootUri = pathToFileURL(lspRootDir).href;
       await conn.sendRequest("initialize", {
         processId: process.pid,
         rootUri,
-        workspaceFolders: [{ uri: rootUri, name: path.basename(configDir) }],
+        workspaceFolders: [{ uri: rootUri, name: path.basename(lspRootDir) }],
         capabilities: {
           textDocument: {
             diagnostic: {},
