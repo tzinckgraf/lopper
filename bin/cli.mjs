@@ -21,6 +21,7 @@ Options:
   --clear-cache                 Clear existing cache before checking
   --list-files                  List exact project files loaded into tsgo
   --include-workspace           In migrate, also annotate imported monorepo workspace packages (packages/*)
+  --oxc-only                    In migrate, run only the <1s pure-Rust Oxc AST fast-path (0 tsgo calls)
   --dry-run                     Preview migration statistics without modifying source files
   --max-annotation-len <chars>  Skip auto-inlining types longer than N chars (default: 320)
   -h, --help                    Show this help message
@@ -81,21 +82,26 @@ if (cmd === "clean") {
 
 if (cmd === "migrate") {
   const dryRun = rest.includes("--dry-run");
+  const oxcOnly = rest.includes("--oxc-only");
   const includeWorkspace = rest.includes("--include-workspace");
   const maxLenRaw = parseFlagValue(rest, "--max-annotation-len");
   const maxAnnotationLength = maxLenRaw ? Number(maxLenRaw) : 320;
+  const maxBatchRaw = parseFlagValue(rest, "--max-batch-size");
+  const maxBatchSize = maxBatchRaw ? Number(maxBatchRaw) : 80;
   const summary = await migrateProjectToIsolatedDeclarations(projectDir, {
     tsconfigPath,
     dryRun,
+    oxcOnly,
     includeWorkspace,
     maxAnnotationLength,
+    maxBatchSize,
   });
   console.log(`\n[lopper migrate] Complete in ${(summary.totalMs / 1000).toFixed(1)}s:`);
   console.log(
     `  isolatedDeclarations clean: ${summary.cleanPctBefore}% (${summary.alreadyCleanBefore}/${summary.totalSourceFiles}) -> ${summary.cleanPctAfter}% (${summary.cleanAfter}/${summary.totalSourceFiles})`
   );
   console.log(
-    `  annotations applied: ${summary.editsApplied} | React 19 JSX imports: ${summary.react19JsxImportsAdded} | monster types skipped: ${summary.monsterEditsSkipped} | self-healed: ${summary.filesRevertedBySelfHeal}`
+    `  oxc fast-path files: ${summary.oxcFastMigratedFiles} | edits applied: ${summary.editsApplied} | React 19 JSX imports: ${summary.react19JsxImportsAdded} | monster types skipped: ${summary.monsterEditsSkipped} | self-healed: ${summary.filesRevertedBySelfHeal}`
   );
   process.exit(0);
 }

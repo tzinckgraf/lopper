@@ -43,8 +43,9 @@
     "check": "node bin/cli.mjs check demo-project",
     "migrate": "node bin/cli.mjs migrate",
     "demo": "node src/demo.mjs",
-    "test": "node src/demo.mjs && node src/test-monorepo.mjs",
+    "test": "node src/demo.mjs && node src/test-monorepo.mjs && node src/test-migrate.mjs",
     "test:monorepo": "node src/test-monorepo.mjs",
+    "test:migrate": "node src/test-migrate.mjs",
     "bench:repos": "node src/bench-repos.mjs",
     "bench:fullstack": "node src/bench-fullstack.mjs"
   },
