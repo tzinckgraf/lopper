@@ -12,6 +12,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
         node-version: [24, 26]
+        exclude:
+          # Test both Node 24 & 26 on Linux, and single Node 26 job on macOS to avoid GitHub macOS arm64 runner queue timeouts
+          - os: macos-latest
+            node-version: 24
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
